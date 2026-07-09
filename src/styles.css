@@ -1,0 +1,147 @@
+/* Gör så att padding och border räknas in i elementets totala bredd. */
+* {
+  box-sizing: border-box;
+}
+
+/* Centrerar hela appen på skärmen och sätter grundstil för sidan. */
+body {
+  min-height: 100vh;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: Arial, sans-serif;
+  background: #f4f7f8;
+  color: #222;
+}
+
+/* Själva app-rutan som håller rubrik, formulär och lista. */
+.app {
+  width: min(92vw, 520px);
+  padding: 32px;
+  background: #ffffff;
+  border: 1px solid #dce3e6;
+  border-radius: 8px;
+  box-shadow: 0 10px 30px rgba(30, 45, 55, 0.12);
+  text-align: center;
+}
+
+/* Rubriken högst upp i appen. */
+h1 {
+  margin: 0 0 24px;
+  font-size: 2rem;
+}
+
+/* Formuläret där användaren skriver in en ny to do. */
+.todo-form {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+/* Inputfältet får ta upp så mycket plats som möjligt i formuläret. */
+.todo-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid #b8c6cc;
+  border-radius: 6px;
+  font-size: 1rem;
+}
+
+/* Grundstil för alla knappar i appen. */
+button {
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 6px;
+  background: #1f7a68;
+  color: #ffffff;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+/* Gör knappen lite mörkare när muspekaren är ovanpå. */
+button:hover {
+  background: #176050;
+}
+
+/* Tar bort standardpunkter och extra avstånd från listan. */
+.todo-list {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+/* Varje to do visas som en rad med checkbox, text och knappar. */
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 0;
+  border-bottom: 1px solid #e7ecef;
+}
+
+/* Texten får ta upp ledig plats och kan radbrytas om den är lång. */
+.todo-text {
+  flex: 1;
+  text-align: left;
+  word-break: break-word;
+}
+
+/* Den här stilen används när en to do är markerad som klar. */
+.todo-text.completed {
+  color: #77858b;
+  text-decoration: line-through;
+}
+
+/* Inputfältet som visas när användaren redigerar en to do. */
+.edit-input {
+  flex: 1;
+  min-width: 0;
+  padding: 9px;
+  border: 1px solid #b8c6cc;
+  border-radius: 6px;
+  font-size: 1rem;
+}
+
+/* Mindre knappstil för Edit, Save, Cancel och Delete. */
+.small-button {
+  padding: 8px 10px;
+  font-size: 0.85rem;
+}
+
+/* Röd färg visar tydligt att Delete tar bort något. */
+.delete-button {
+  background: #b43636;
+}
+
+/* Mörkare röd färg när muspekaren är ovanpå Delete. */
+.delete-button:hover {
+  background: #8f2828;
+}
+
+/* Meddelandet är dolt som standard. */
+.empty-message {
+  display: none;
+  margin: 16px 0 0;
+  color: #66757b;
+}
+
+/* JavaScript lägger till klassen show när meddelandet ska visas. */
+.empty-message.show {
+  display: block;
+}
+
+/* Anpassar layouten för små skärmar, till exempel mobiler. */
+@media (max-width: 480px) {
+  .app {
+    padding: 24px 18px;
+  }
+
+  /* På små skärmar staplas formuläret och to do-raderna på höjden. */
+  .todo-form,
+  .todo-item {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

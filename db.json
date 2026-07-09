@@ -1,0 +1,20 @@
+{
+  "todos": [
+    {
+      "id": "anz3XCUE4GQ",
+      "text": "Walk the dogs",
+      "completed": false
+    },
+    {
+      "id": "3yycvDvk4tk",
+      "text": "Laundry",
+      "completed": false
+    },
+    {
+      "id": "OpqCQG-vdgE",
+      "text": "Dog",
+      "completed": false
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
